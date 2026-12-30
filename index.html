@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>梁未安 · 网页版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- 顶部 -->
+  <header class="head">
+    <div class="avatar">梁</div>
+    <div class="head-txt">
+      <h1 id="siteName">梁未安</h1>
+      <p id="siteSlogan">你✿我 · 今天也要亮亮的</p>
+    </div>
+  </header>
+
+  <!-- 统计 -->
+  <section class="stat">
+    <div class="stat-item"><b id="cView">0</b><span>总浏览</span></div>
+    <div class="stat-item"><b id="cToday">0</b><span>今日到访</span></div>
+    <div class="stat-item"><b id="cLike">0</b><span>赞藏</span></div>
+    <div class="stat-item"><b id="cMsg">0</b><span>留言</span></div>
+  </section>
+
+  <!-- 作者随手写 -->
+  <section class="card">
+    <h2 class="card-t">作者随手写</h2>
+    <p class="card-c" id="noteText">今天也要亮亮的，记得好好吃饭。</p>
+  </section>
+
+  <!-- 作品九宫格 -->
+  <section class="card">
+    <h2 class="card-t">作品</h2>
+    <p class="card-sub">总览 · 文字 · 图文 · 声音</p>
+    <div class="grid" id="workGrid"></div>
+  </section>
+
+  <!-- 原声 -->
+  <section class="card">
+    <h2 class="card-t">作品原声</h2>
+    <div class="voice-list" id="voiceList"></div>
+  </section>
+
+  <!-- 我的 -->
+  <section class="card">
+    <h2 class="card-t">我的</h2>
+    <p class="card-c" id="aboutMe">这里放着我的简介、联系方式和一点点碎碎念。</p>
+  </section>
+
+  <!-- 作者更新 -->
+  <section class="card">
+    <h2 class="card-t">作者更新</h2>
+    <ul class="update-list" id="updateList"></ul>
+  </section>
+
+  <!-- 留言墙 -->
+  <section class="card">
+    <h2 class="card-t">留言墙</h2>
+    <div class="msg-box" id="msgBox"></div>
+    <div class="msg-input">
+      <input type="text" id="msgName" placeholder="昵称（可不填）" maxlength="12">
+      <input type="text" id="msgText" placeholder="说点什么…" maxlength="120">
+      <button id="msgBtn">发送</button>
+    </div>
+  </section>
+
+  <p class="foot">© <span id="footName">梁未安</span> · 今天也要亮亮的</p>
+</div>
+
+<!-- 底部导航 -->
+<nav class="tabbar">
+  <a href="#top" class="tab on"><i>⌂</i>主页</a>
+  <a href="#workGrid" class="tab"><i>▦</i>页面</a>
+  <a href="#voiceList" class="tab"><i>♫</i>原声</a>
+  <a href="#aboutMe" class="tab"><i>✎</i>作者</a>
+  <a href="#msgBox" class="tab"><i>✉</i>留言</a>
+</nav>
+
+<script src="js/store.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script>
+// 底部导航高亮
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+    t.classList.add('on');
+  });
+});
+// 生成分享海报（补齐，避免报错）
+function poster(){
+  var name=document.getElementById('siteName').innerText;
+  var slogan=document.getElementById('siteSlogan').innerText;
+  alert(name+'\n'+slogan+'\n—— 今天也要亮亮的');
+}
+</script>
+</body>
+</html>
